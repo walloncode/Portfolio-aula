@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Página pessoal de Wellyson da Silva Caetano Jesus, desenvolvedor web e estudante do IFRO Ariquemes.">
+  <meta name="author" content="Wellyson da Silva Caetano Jesus">
+  <title>Wellyson Caetano — Página Pessoal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="cabecalho">
+    <div class="conteudo-cabecalho">
+      <div class="avatar" aria-hidden="true">WC</div>
+      <div class="texto-cabecalho">
+        <h1>Wellyson da Silva Caetano Jesus</h1>
+        <p class="subtitulo">Desenvolvedor Web &middot; Estudante do IFRO Ariquemes</p>
+      </div>
+    </div>
+    <nav class="navegacao" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#interesses">Interesses</a></li>
+        <li><a href="https://walloncode.github.io/aplica-o/">Jogo Educativo</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="secao">
+      <h2>Sobre mim</h2>
+      <div class="grade-sobre">
+        <article class="cartao">
+          <p>
+            Olá! Sou o <strong>Wellyson</strong>, tenho <strong>18 anos</strong> e moro em
+            Ariquemes (RO). Sou estudante do <strong>IFRO</strong> e apaixonado por
+            <strong>programação web</strong>. Gosto de construir interfaces limpas,
+            responsivas e acessíveis.
+          </p>
+          <p>
+            Fora do computador, você me encontra na quadra: sou fã de
+            <strong>basquete</strong> &mdash; o esporte me ensinou disciplina, trabalho em
+            equipe e a nunca desistir de uma jogada.
+          </p>
+        </article>
+
+        <aside class="cartao ficha">
+          <h3>Ficha rápida</h3>
+          <ul class="lista-ficha">
+            <li><span>Idade</span><strong>18 anos</strong></li>
+            <li><span>Cidade</span><strong>Ariquemes — RO</strong></li>
+            <li><span>Instituição</span><strong>IFRO Ariquemes</strong></li>
+            <li><span>Área</span><strong>Programação Web</strong></li>
+            <li><span>Hobby</span><strong>Basquete 🏀</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== INTERESSES ===================== -->
+    <section id="interesses" class="secao secao-alt">
+      <h2>Interesses &amp; Habilidades</h2>
+      <div class="grade-interesses">
+        <div class="cartao interesse">
+          <span class="icone" aria-hidden="true">💻</span>
+          <h3>Programação Web</h3>
+          <p>HTML, CSS e JavaScript para criar páginas modernas e responsivas.</p>
+        </div>
+        <div class="cartao interesse">
+          <span class="icone" aria-hidden="true">🏀</span>
+          <h3>Basquete</h3>
+          <p>Praticante e torcedor. Esporte favorito desde sempre.</p>
+        </div>
+        <div class="cartao interesse">
+          <span class="icone" aria-hidden="true">🎓</span>
+          <h3>Estudos no IFRO</h3>
+          <p>Sempre buscando aprender novas tecnologias e boas práticas.</p>
+        </div>
+        <div class="cartao interesse">
+          <span class="icone" aria-hidden="true">🎮</span>
+          <h3>Projetos Educativos</h3>
+          <p>Crio aplicações lúdicas, como o jogo de sílabas deste site.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DESTAQUE JOGO ===================== -->
+    <section class="secao destaque-jogo">
+      <h2>Aplicação Educativa</h2>
+      <p>
+        Desenvolvi o jogo <strong>“Complete com a sílaba que falta”</strong>, uma atividade
+        de alfabetização onde a criança completa as sílabas que faltam em cada palavra.
+      </p>
+      <a class="botao-jogo" href="https://walloncode.github.io/aplica-o/">▶ Jogar agora</a>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao secao-alt">
+      <h2>Fale comigo</h2>
+      <p class="intro-form">
+        Preencha o formulário abaixo. Todos os campos marcados com
+        <span class="obrig">*</span> são obrigatórios.
+      </p>
+
+      <form id="form-contato" class="formulario" novalidate>
+        <div class="campo">
+          <label for="nome">Nome <span class="obrig">*</span></label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo"
+                 minlength="3" required>
+          <small class="erro" id="erro-nome"></small>
+        </div>
+
+        <div class="linha-form">
+          <div class="campo">
+            <label for="email">E-mail <span class="obrig">*</span></label>
+            <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+            <small class="erro" id="erro-email"></small>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone (nº de contato) <span class="obrig">*</span></label>
+            <input type="number" id="telefone" name="telefone"
+                   placeholder="69999999999" min="10000000" required>
+            <small class="erro" id="erro-telefone"></small>
+          </div>
+        </div>
+
+        <div class="linha-form">
+          <div class="campo">
+            <label for="data">Melhor data para retorno <span class="obrig">*</span></label>
+            <input type="date" id="data" name="data" required>
+            <small class="erro" id="erro-data"></small>
+          </div>
+
+          <div class="campo">
+            <label for="assunto">Assunto <span class="obrig">*</span></label>
+            <select id="assunto" name="assunto" required>
+              <option value="">— Selecione —</option>
+              <option value="duvida">Dúvida sobre o jogo</option>
+              <option value="trabalho">Proposta de trabalho</option>
+              <option value="parceria">Parceria / projeto</option>
+              <option value="outro">Outro</option>
+            </select>
+            <small class="erro" id="erro-assunto"></small>
+          </div>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Como prefere o retorno? <span class="obrig">*</span></legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="retorno" value="email"> E-mail</label>
+            <label class="opcao"><input type="radio" name="retorno" value="telefone"> Telefone</label>
+            <label class="opcao"><input type="radio" name="retorno" value="whatsapp"> WhatsApp</label>
+          </div>
+          <small class="erro" id="erro-retorno"></small>
+        </fieldset>
+
+        <fieldset class="campo">
+          <legend>Assuntos de interesse</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="checkbox" name="interesse" value="web"> Programação Web</label>
+            <label class="opcao"><input type="checkbox" name="interesse" value="jogos"> Jogos Educativos</label>
+            <label class="opcao"><input type="checkbox" name="interesse" value="basquete"> Basquete</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem <span class="obrig">*</span></label>
+          <textarea id="mensagem" name="mensagem" rows="5"
+                    placeholder="Escreva sua mensagem (mínimo 10 caracteres)"
+                    minlength="10" required></textarea>
+          <small class="erro" id="erro-mensagem"></small>
+        </div>
+
+        <div class="campo campo-aceite">
+          <label class="opcao">
+            <input type="checkbox" id="aceite" name="aceite" required>
+            Concordo em ser contatado(a). <span class="obrig">*</span>
+          </label>
+          <small class="erro" id="erro-aceite"></small>
+        </div>
+
+        <div class="acoes-form">
+          <button type="reset" class="btn btn-secundario">Limpar</button>
+          <button type="submit" class="btn btn-primario">Enviar mensagem</button>
+        </div>
+
+        <p class="sucesso" id="msg-sucesso" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="links-rodape">
+      <a href="https://github.com/walloncode" target="_blank" rel="noopener">GitHub: walloncode</a>
+      <a href="mailto:wellysoncaetano@gmail.com">wellysoncaetano@gmail.com</a>
+    </div>
+    <p>&copy; 2026 Wellyson da Silva Caetano Jesus — IFRO Ariquemes.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

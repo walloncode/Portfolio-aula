@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jogo educativo de alfabetização: complete a sílaba que falta em cada palavra.">
+<title>Complete com a sílaba que falta</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+  }
+  .topo {
+    max-width: 720px;
+    margin: 0 auto 14px;
+  }
+  .voltar {
+    display: inline-block;
+    text-decoration: none;
+    color: #2d6cdf;
+    font-weight: bold;
+    background: #fff;
+    border: 1px solid #d9deea;
+    border-radius: 20px;
+    padding: 7px 16px;
+  }
+  .voltar:hover { background: #eef3ff; }
+  .folha {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 18px 22px 50px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  }
+  h1 {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    margin: 0 0 18px;
+    text-transform: uppercase;
+  }
+  .linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fig {
+    font-size: 30px;
+    width: 44px;
+    text-align: center;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .silabas {
+    display: flex;
+    gap: 4px;
+  }
+  .cel {
+    width: 38px;
+    height: 30px;
+    border: 1.5px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: #fff;
+  }
+  .cel.preenchida {
+    background: #fafafa;
+  }
+  input.cel {
+    outline: none;
+    text-align: center;
+    padding: 0;
+  }
+  input.cel:focus { border-color: #2d8cf0; box-shadow: 0 0 0 2px rgba(45,140,240,.2); }
+  input.certo  { background: #c8f7c5; border-color: #2ecc40; }
+  input.errado { background: #ffd0d0; border-color: #ff4136; }
+
+  .barra {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 9px 22px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #fff;
+  }
+  .verificar { background: #ff7a1a; }
+  .verificar:hover { background: #e96c0e; }
+  .limpar { background: #888; }
+  .limpar:hover { background: #6f6f6f; }
+  #placar {
+    text-align: center;
+    margin-top: 12px;
+    font-weight: bold;
+    min-height: 20px;
+  }
+  .rodape {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    font-size: 11px;
+    color: #bbb;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 520px) {
+    .linha { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <a class="voltar" href="../index.html">← Voltar à página inicial</a>
+  </div>
+
+  <div class="folha">
+    <h1>Complete com a sílaba que falta.</h1>
+    <div id="atividade"></div>
+
+    <div class="barra">
+      <button class="verificar" type="button" onclick="verificar()">Verificar</button>
+      <button class="limpar" type="button" onclick="limpar()">Limpar</button>
+    </div>
+    <div id="placar"></div>
+
+    <div class="rodape">★ ATIVIDADE EDUCATIVA</div>
+  </div>
+
+<script>
+  // Cada palavra: figura (emoji) + sílabas.
+  // "f" = sílaba já preenchida | "?" = aluno deve completar (resposta após o "?")
+  const palavras = [
+    [ ["👞","SA","PA","?TO"],        ["🦤","TU","CA","?NO"] ],
+    [ ["🪆","BO","?NE","?CA"],       ["🎂","?BO","LO"] ],
+    [ ["💄","ES","CO","?VA"],        ["🪜","ES","CA","?DA"] ],
+    [ ["👄","BO","?CA"],             ["🔧","A","PON","TA","?DOR"] ],
+    [ ["🍌","BA","NA","?NA"],        ["🧴","CO","?LA"] ],
+    [ ["⚔","ES","PA","?DA"],         ["🐎","CA","VA","?LO"] ],
+    [ ["👢","BO","?TA"],             ["🍲","PA","NE","?LA"] ],
+    [ ["🦜","A","RA","?RA"],         ["🐄","VA","?CA"] ],
+    [ ["🚽","BI","?DE"],             ["✏","?CA","NE","TA"] ],
+  ];
+
+  const cont = document.getElementById("atividade");
+
+  palavras.forEach(linha => {
+    const divL = document.createElement("div");
+    divL.className = "linha";
+    linha.forEach(item => {
+      const [fig, ...sils] = item;
+      const divItem = document.createElement("div");
+      divItem.className = "item";
+      divItem.innerHTML = `<div class="fig">${fig}</div>`;
+      const wrap = document.createElement("div");
+      wrap.className = "silabas";
+      sils.forEach(s => {
+        if (s.startsWith("?")) {
+          const inp = document.createElement("input");
+          inp.className = "cel";
+          inp.maxLength = 4;
+          inp.dataset.resp = s.slice(1).toUpperCase();
+          wrap.appendChild(inp);
+        } else {
+          const c = document.createElement("div");
+          c.className = "cel preenchida";
+          c.textContent = s;
+          wrap.appendChild(c);
+        }
+      });
+      divItem.appendChild(wrap);
+      divL.appendChild(divItem);
+    });
+    cont.appendChild(divL);
+  });
+
+  function verificar() {
+    const inputs = document.querySelectorAll("input.cel");
+    let certos = 0;
+    inputs.forEach(inp => {
+      const ok = inp.value.trim().toUpperCase() === inp.dataset.resp;
+      inp.classList.toggle("certo", ok);
+      inp.classList.toggle("errado", !ok);
+      if (ok) certos++;
+    });
+    document.getElementById("placar").textContent =
+      `Você acertou ${certos} de ${inputs.length}!`;
+  }
+
+  function limpar() {
+    document.querySelectorAll("input.cel").forEach(inp => {
+      inp.value = "";
+      inp.classList.remove("certo", "errado");
+    });
+    document.getElementById("placar").textContent = "";
+  }
+</script>
+</body>
+</html>
